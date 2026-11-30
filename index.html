@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOLIS Tower, a concept residence</title>
+<meta name="description" content="Concept site: a residential tower you scroll through. Demo only.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{background:#0b0a0d}body{font-family:Manrope,sans-serif;color:#f4efe6;height:760vh;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px 32px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;mix-blend-mode:difference}
+nav b{font-weight:700;letter-spacing:.4em}nav a{color:inherit;text-decoration:none;cursor:pointer}
+.sc{position:fixed;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 32px 14vh;pointer-events:none;opacity:0;transition:opacity .6s}
+.sc.on{opacity:1}
+.sc h2{font:400 clamp(46px,9vw,140px)/.92 'Instrument Serif',serif;letter-spacing:-.02em;max-width:12ch}
+.sc h2 i{color:#f0b66a}
+.sc p{font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-top:22px;opacity:.75;max-width:46ch;line-height:1.9}
+#bar{position:fixed;right:22px;top:50%;width:2px;height:120px;margin-top:-60px;background:rgba(255,255,255,.2);z-index:5}
+#bar i{display:block;width:100%;background:#f0b66a;height:0}
+#flash{position:fixed;inset:0;background:#fff4e0;opacity:0;pointer-events:none;z-index:4}
+#book{position:fixed;inset:0;z-index:6;display:none;align-items:center;justify-content:center;background:rgba(10,9,12,.72);backdrop-filter:blur(8px);padding:20px}
+#book.on{display:flex}
+#book form{width:min(440px,100%);background:#f4efe6;color:#141211;padding:30px}
+#book h3{font:400 44px/1 'Instrument Serif',serif;margin-bottom:6px}#book h3 i{color:#b8742a}
+#book small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7b6f5f;margin-bottom:18px;line-height:1.7}
+#book label{display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#7b6f5f;margin-top:12px}
+#book input,#book select{width:100%;border:0;border-bottom:1px solid #141211;background:none;padding:8px 0;font:500 15px Manrope;outline:0}
+#book button{margin-top:22px;width:100%;padding:15px;border:0;background:#141211;color:#f4efe6;letter-spacing:.2em;text-transform:uppercase;font:700 11px Manrope;cursor:pointer}
+#book .x{background:none;color:#141211;margin-top:8px;font-weight:500}
+#cta{position:fixed;left:32px;bottom:5vh;z-index:5;border:1px solid #f4efe6;color:#f4efe6;background:none;padding:14px 24px;letter-spacing:.2em;text-transform:uppercase;font:700 11px Manrope;cursor:pointer;opacity:0;pointer-events:none;transition:.5s}
+#cta.on{opacity:1;pointer-events:auto}
+#hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;text-transform:uppercase;z-index:5;opacity:.7;transition:opacity .4s}
+@media(max-width:700px){nav{padding:16px 18px}.sc{padding:0 18px 16vh}#cta{left:18px;bottom:4vh}}
+</style></head><body>
+<nav><b>SOLIS</b><a id="nb">Private viewing</a></nav>
+<div id="bar"><i id="bi"></i></div><div id="flash"></div>
+<div class="sc" id="s0"><h2>From nothing, <i>a form.</i></h2><p>Solis Tower. A concept residence, 42 floors above the coast.</p></div>
+<div class="sc" id="s1"><h2>A seam <i>of light.</i></h2><p>Bronze fins catch the late sun and cut the facade into shadow.</p></div>
+<div class="sc" id="s2"><h2>The city, <i>in silence.</i></h2><p>Triple glazing. The traffic becomes a rumour.</p></div>
+<div class="sc" id="s3"><h2>See it <i>in person.</i></h2><p>Dark wood, pale stone, warm light. Every room faces the water.</p></div>
+<div class="sc" id="s4"><h2>Book a <i>private viewing.</i></h2><p>Concept page. No real building, no real booking.</p></div>
+<button id="cta">Book a viewing</button><div id="hint">Scroll</div>
+<div id="book"><form id="f"><h3>Private <i>viewing</i></h3><small>Demo only. Nothing is sent or saved. Use made-up details.</small><label>Name</label><input id="n" placeholder="Your name"><label>Residence</label><select><option>Corner residence</option><option>Garden residence</option><option>Penthouse</option></select><label>Preferred day</label><select><option>Saturday</option><option>Sunday</option><option>Monday</option></select><button type="submit" id="sub">Request viewing</button><button type="button" class="x" id="cl">Close</button></form></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(R.domElement);
+const S=new THREE.Scene();S.fog=new THREE.FogExp2(0xd9a46b,.0026);
+const C=new THREE.PerspectiveCamera(52,1,.5,2600);
+function rs(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjection&&0;C.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+// sky
+const sc=document.createElement('canvas');sc.width=4;sc.height=256;const g=sc.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);
+gr.addColorStop(0,'#2b3a67');gr.addColorStop(.45,'#c9805a');gr.addColorStop(.7,'#f2b66d');gr.addColorStop(1,'#d9a46b');g.fillStyle=gr;g.fillRect(0,0,4,256);
+const sky=new THREE.Mesh(new THREE.SphereGeometry(1200,16,16),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),side:THREE.BackSide,fog:false}));S.add(sky);
+S.add(new THREE.HemisphereLight(0xffd9a8,0x3a2a22,.9));const sun=new THREE.DirectionalLight(0xffc27a,2.2);sun.position.set(-120,60,-80);S.add(sun);
+// window texture
+function win(c1){const k=document.createElement('canvas');k.width=64;k.height=128;const x=k.getContext('2d');x.fillStyle=c1;x.fillRect(0,0,64,128);
+for(let y=0;y<16;y++)for(let i=0;i<4;i++){const on=Math.random()<.35;x.fillStyle=on?'#ffd89a':'#26303f';x.fillRect(i*16+2,y*8+1,12,6)}const t=new THREE.CanvasTexture(k);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t}
+const mats=['#1a1f2b','#232a38','#2d2a2f','#1e2530'].map(c=>{const t=win(c);return new THREE.MeshStandardMaterial({map:t,roughness:.6,metalness:.2})});
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const grd=new THREE.Mesh(new THREE.PlaneGeometry(2400,2400),new THREE.MeshStandardMaterial({color:0x2a2420,roughness:1}));grd.rotation.x=-Math.PI/2;S.add(grd);
+for(let i=0;i<260;i++){const a=rnd()*6.283,d=48+rnd()*420,w=8+rnd()*16,h=14+Math.pow(rnd(),2)*110,dd=8+rnd()*16;
+ const m=mats[i%4].clone();m.map=m.map.clone();m.map.needsUpdate=true;m.map.repeat.set(Math.max(1,Math.round(w/8)),Math.max(1,Math.round(h/16)));
+ const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,dd),m);b.position.set(Math.cos(a)*d,h/2,Math.sin(a)*d);S.add(b)}
+// tower
+const bronze=new THREE.MeshStandardMaterial({color:0xb98550,metalness:.8,roughness:.3}),glass=new THREE.MeshStandardMaterial({color:0x2a4468,metalness:.9,roughness:.12,emissive:0x14253d});
+const T=new THREE.Group();const lv=[[26,26,70],[22,22,52],[18,18,40]];let y=0;lv.forEach((l,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(l[0],l[2],l[1]),glass);m.position.y=y+l[2]/2;T.add(m);
+ for(let f=0;f<7;f++){const fin=new THREE.Mesh(new THREE.BoxGeometry(.7,l[2],l[1]+1.6),bronze);fin.position.set(-l[0]/2+f*(l[0]/6),y+l[2]/2,0);T.add(fin)}
+ for(let k=0;k<Math.floor(l[2]/6);k++){const sl=new THREE.Mesh(new THREE.BoxGeometry(l[0]+1.4,.5,l[1]+1.4),bronze);sl.position.y=y+k*6+3;T.add(sl)}y+=l[2]});S.add(T);T.position.set(0,0,0);
+// interior (far below)
+const I=new THREE.Group();I.position.set(0,-900,0);S.add(I);
+const wood=new THREE.MeshStandardMaterial({color:0x6b4228,roughness:.55}),stone=new THREE.MeshStandardMaterial({color:0xe9dfcf,roughness:.7}),dark=new THREE.MeshStandardMaterial({color:0x2b1d14,roughness:.6});
+const add=(geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);I.add(o);return o};
+add(new THREE.BoxGeometry(30,.4,22),wood,0,0,0);add(new THREE.BoxGeometry(.4,10,22),stone,-15,5,0);add(new THREE.BoxGeometry(30,.4,22),stone,0,10,0);
+add(new THREE.BoxGeometry(8,.8,3.2),new THREE.MeshStandardMaterial({color:0xd9cdbb,roughness:.9}),-4,.8,-5);add(new THREE.BoxGeometry(8,2,.8),new THREE.MeshStandardMaterial({color:0xd9cdbb,roughness:.9}),-4,1.8,-6.4);
+add(new THREE.BoxGeometry(4,.2,2.6),dark,-4,.9,-1.2);for(let m=-3;m<=3;m++)add(new THREE.BoxGeometry(.25,10,.25),dark,m*5,5,-10.8);
+add(new THREE.CylinderGeometry(.5,.5,2.6,16),new THREE.MeshStandardMaterial({color:0xe9dfcf,emissive:0xffbf70,emissiveIntensity:.9}),9,1.5,-8);
+const vc=document.createElement('canvas');vc.width=4;vc.height=128;const vg=vc.getContext('2d'),vgr=vg.createLinearGradient(0,0,0,128);vgr.addColorStop(0,'#3a5a96');vgr.addColorStop(.6,'#e8a468');vgr.addColorStop(1,'#f5c27c');vg.fillStyle=vgr;vg.fillRect(0,0,4,128);
+const view=add(new THREE.PlaneGeometry(30,10),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(vc),fog:false}),0,5,-11);
+for(let i=0;i<14;i++){const h=1.5+Math.random()*4.5;add(new THREE.BoxGeometry(1.2,h,.5),new THREE.MeshBasicMaterial({color:0x1b1e2c,fog:false}),-14+i*2.2,h/2+.3,-10.6)}
+const li=new THREE.PointLight(0xffc27a,22,40);li.position.set(0,7,4);I.add(li);I.add(new THREE.AmbientLight(0xffe0b8,.7));
+// camera path
+const K=[[0,60,-420,0,50,0],[-80,70,-210,0,60,0],[-44,80,-90,0,70,0],[-30,96,-42,0,90,0],[-16,78,-34,0,70,0]];
+const P=[ [[10,130,-400],[0,75,0]],[[-120,55,-190],[0,62,0]],[[-44,64,-66],[-6,88,0]],[[0,100,-45],[0,128,0]],[[22,150,-46],[0,100,0]] ];
+const sec=['s0','s1','s2','s3','s4'];const els=sec.map(i=>document.getElementById(i));
+const INT=[[0,6,22],[0,6,-2]];
+function lerp(a,b,t){return a+(b-a)*t}const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+let tp=0,cp=0,mode=0;
+function sizeP(){return Math.max(0,Math.min(1,scrollY/(document.body.scrollHeight-innerHeight)))}
+const flash=document.getElementById('flash'),bi=document.getElementById('bi'),cta=document.getElementById('cta'),hint=document.getElementById('hint');
+const look=new THREE.Vector3();
+function frame(){requestAnimationFrame(frame);tp=sizeP();cp+=(tp-cp)*.07;const p=cp;
+ bi.style.height=(p*100)+'%';hint.style.opacity=p<.03?.7:0;
+ let idx;
+ if(p<.62){ // exterior 0..0.62 across 4 keys
+  const q=p/.62*3,i=Math.min(2,Math.floor(q)),t=ease(q-i);const a=P[i],b=P[i+1];
+  C.position.set(lerp(a[0][0],b[0][0],t),lerp(a[0][1],b[0][1],t),lerp(a[0][2],b[0][2],t));look.set(lerp(a[1][0],b[1][0],t),lerp(a[1][1],b[1][1],t),lerp(a[1][2],b[1][2],t));
+  C.position.x+=Math.sin(p*9)*3;C.lookAt(look);idx=q<.6?0:q<1.4?1:q<2.4?2:2;idx=p<.1?0:p<.28?1:p<.5?2:2;
+ }else if(p<.7){ // transition to interior
+  const t=(p-.62)/.08;flash.style.opacity=t<.5?t*2:2-t*2;
+  if(t<.5){const a=P[3];C.position.set(a[0][0]*.5,a[0][1],a[0][2]);C.lookAt(0,a[1][1],0)}
+  else{C.position.set(INT[0][0],INT[0][1]-900,INT[0][2]);C.lookAt(0,5-900,-8)}idx=2;
+ }else{ // interior move
+  flash.style.opacity=0;const t=(p-.7)/.3,e=ease(t);
+  C.position.set(lerp(-6,6,e),lerp(5,3.6,e)-900,lerp(18,4,e));C.lookAt(lerp(2,-3,e),4-900,-9);idx=p<.88?3:4;
+ }
+ if(p>=.62&&p<.7&&((p-.62)/.08)<.5){idx=2}
+ els.forEach((e,i)=>e.classList.toggle('on',i===idx&&!(p>=.64&&p<.7)));
+ cta.classList.toggle('on',p>.9);
+ sky.position.copy(C.position);R.render(S,C)}
+frame();
+const bk=document.getElementById('book');const open=()=>bk.classList.add('on');
+document.getElementById('cta').onclick=open;document.getElementById('nb').onclick=open;document.getElementById('cl').onclick=()=>bk.classList.remove('on');
+document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('sub').textContent='Demo: request not sent';setTimeout(()=>{bk.classList.remove('on');document.getElementById('sub').textContent='Request viewing'},1800)};
+window.__go=(p)=>{scrollTo(0,p*(document.body.scrollHeight-innerHeight));cp=p;};
+</script></body></html>
