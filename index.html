@@ -36,13 +36,13 @@ nav b{font-weight:700;letter-spacing:.42em}nav a{color:inherit;cursor:pointer;bo
 const P=(i,w)=>`https://images.pexels.com/photos/${i}/pexels-photo-${i}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 const W=innerWidth<760?1100:1800;
 const SL=[
- {i:'12285351',h:'From nothing, <i>a form.</i>',p:'Solis Tower. A concept residence above the water.',pos:'50% 40%'},
- {i:'7963572',h:'A seam <i>of light.</i>',p:'Glass that holds the last colour of the day.',pos:'50% 50%'},
- {i:'30295161',h:'A room <i>outdoors.</i>',p:'Deep balconies. Bronze at every edge.',pos:'50% 50%'},
- {i:'32418264',h:'The city, <i>in silence.</i>',p:'Triple glazing. The traffic becomes a rumour.',pos:'50% 55%'},
- {i:'37252544',h:'See it <i>in person.</i>',p:'Dark wood, pale stone, warm light.',pos:'50% 50%'},
- {i:'6580215',h:'Three <i>gestures.</i>',p:'',pos:'50% 50%',plan:1},
- {i:'29584236',h:'Book a <i>private viewing.</i>',p:'Concept page. No real building, no real booking.',pos:'50% 50%',cta:1}];
+ {i:'12285351',h:'Rising <i>from the water.</i>',p:'Solis Tower. A concept residence above the water.',pos:'50% 40%'},
+ {i:'7963572',h:'Glass that <i>keeps the dusk.</i>',p:'Panels that hold the last colour of the day.',pos:'50% 50%'},
+ {i:'30295161',h:'Terraces <i>in bronze.</i>',p:'Deep balconies. Bronze at every edge.',pos:'50% 50%'},
+ {i:'32418264',h:'Quiet, <i>forty floors up.</i>',p:'Triple glazing and a view that never repeats.',pos:'50% 55%'},
+ {i:'37252544',h:'Come and <i>stay a while.</i>',p:'Dark wood, pale stone, warm light.',pos:'50% 50%'},
+ {i:'6580215',h:'Pick <i>your corner.</i>',p:'',pos:'50% 50%',plan:1},
+ {i:'29584236',h:'Walk through <i>with us.</i>',p:'Concept page. No real building, no real booking.',pos:'50% 50%',cta:1}];
 const N=SL.length,st=document.getElementById('st');
 const els=SL.map((s,k)=>{const d=document.createElement('div');d.className='sl';d.style.zIndex=k+1;d.innerHTML=`<div class="im" style="background-image:url(${P(s.i,W)});background-position:${s.pos}"></div><div class="no">0${k+1} / 0${N}</div>`+
  (s.plan?`<div class="plan"><div><h4>The <i>corner</i></h4><span>2 bedrooms<br>Two-sided glass<br>Wraparound balcony</span></div><div><h4>The <i>garden</i></h4><span>3 bedrooms<br>Private terrace<br>Double-height living</span></div><div><h4>The <i>penthouse</i></h4><span>4 bedrooms<br>Sky lounge<br>Private lift</span></div></div>`:'')+
