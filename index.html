@@ -437,7 +437,7 @@ function tick(){
   marq.style.opacity=mo.toFixed(3);
   marqIn.style.transform=`translateX(${-12-(cp-0.135)*260}vw)`;
   // residence index
-  const io=cp>0.375&&cp<0.875?Math.min(1,(cp-0.375)/0.04,(0.875-cp)/0.04):0;
+  const io=cp>0.375&&cp<0.795?Math.min(1,(cp-0.375)/0.04,(0.795-cp)/0.03):0;
   idx.style.opacity=io.toFixed(3);
   const act=cp<0.465?0:cp<0.625?1:2;
   idxSpans.forEach((s,i)=>s.classList.toggle('on',i===act&&io>0.4));
