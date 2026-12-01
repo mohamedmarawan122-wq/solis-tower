@@ -29,7 +29,7 @@ nav a:hover{border-color:#f3be7a;color:#f3be7a}
 .no{position:fixed;left:34px;top:82px;font-size:9px;letter-spacing:.34em;z-index:6;opacity:.55}
 #fin{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:center;align-items:center;opacity:0;pointer-events:none;will-change:transform,opacity}
 #fin h1{font:400 clamp(90px,23vw,340px)/.8 'Instrument Serif',serif;letter-spacing:-.03em;text-shadow:0 4px 90px rgba(0,0,0,.6)}
-#fin small{font-size:9px;letter-spacing:.44em;text-transform:uppercase;opacity:.7;margin-top:26px}
+#fin small{position:absolute;bottom:19vh;font-size:9px;letter-spacing:.44em;text-transform:uppercase;opacity:.65}
 #cta{position:fixed;left:50%;bottom:7vh;transform:translateX(-50%);z-index:7;border:1px solid rgba(244,239,230,.75);color:#f4efe6;background:rgba(11,10,13,.35);backdrop-filter:blur(6px);padding:15px 30px;letter-spacing:.24em;text-transform:uppercase;font:700 10px Manrope;cursor:pointer;opacity:0;pointer-events:none;transition:background .3s,color .3s,opacity .5s}
 #cta:hover{background:#f4efe6;color:#141211}
 #cred{position:fixed;left:34px;bottom:26px;z-index:6;font-size:8px;letter-spacing:.24em;opacity:.4;text-transform:uppercase;opacity:0;transition:opacity .6s}
@@ -52,6 +52,7 @@ nav a:hover{border-color:#f3be7a;color:#f3be7a}
  #idx{right:18px;bottom:16vh;font-size:9px;line-height:2.2}
  #bar{right:14px;height:100px;margin-top:-50px}
  #cred{display:none}
+ #idx{display:none}
  #cta{bottom:8vh;padding:14px 22px}
 }
 </style></head><body>
@@ -70,7 +71,7 @@ nav a:hover{border-color:#f3be7a;color:#f3be7a}
 <div class="tx" data-s="4"><h2>The <i>Corner.</i></h2><p>Two sides of glass, the city on both. Three bedrooms and a double-height living room.</p></div>
 <div class="tx" data-s="5"><h2>The <i>Penthouse.</i></h2><p>Dark wood, low light, a lounge above the skyline. Private lift, four bedrooms.</p></div>
 
-<div id="fin"><h1>SOLIS</h1><small>Forty floors above the water</small></div>
+<div id="fin"><h1>SOLIS</h1></div>
 <button id="cta">Book a private viewing</button>
 <div id="cred">Concept page. No real building, no real booking. View photo: Pexels.</div>
 
@@ -568,7 +569,7 @@ function camAt(p){
   const ex=i<4||i>=10;
   tgt.pos.set(L(a.pos[0],b.pos[0],t)*(ex?MZ:1),L(a.pos[1],b.pos[1],t),L(a.pos[2],b.pos[2],t)*(ex?MZ:1));
   tgt.look.set(L(a.look[0],b.look[0],t)*(ex?MZ:1),L(a.look[1],b.look[1],t),L(a.look[2],b.look[2],t)*(ex?MZ:1));
-  tgt.fov=L(a.fov,b.fov,t);
+  tgt.fov=L(a.fov,b.fov,t)+(MOB&&i>=4&&i<10?9:0);
 }
 
 /* ---------- dom ---------- */
